@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  guardrail-agent:
+    build: .
+    container_name: zerotoken-guardrail-container
+    ports:
+      - "8501:8501"
+    environment:
+      - FIREWORKS_API_KEY=${FIREWORKS_API_KEY}
+    volumes:
+      - ./input:/input:ro
+      - ./output:/output
